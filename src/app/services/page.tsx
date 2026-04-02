@@ -80,23 +80,20 @@ export default function ServicesPage() {
   return (
     <>
       {/* ── PAGE HERO ── */}
-      <section className="relative pt-40 pb-20 overflow-hidden">
+      <section className="relative pt-32 sm:pt-36 lg:pt-44 pb-14 sm:pb-20 overflow-hidden">
         <div
           className="absolute inset-0 pointer-events-none"
-          style={{
-            background:
-              "radial-gradient(ellipse 50% 50% at 50% -10%, rgba(45,212,191,0.08), transparent)",
-          }}
+          style={{ background: "radial-gradient(ellipse 50% 50% at 50% -10%, rgba(45,212,191,0.08), transparent)" }}
         />
-        <div className="max-w-7xl mx-auto px-6 lg:px-10 relative z-10 text-center">
+        <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-10 relative z-10 text-center">
           <FadeIn>
             <span className="section-label">Services</span>
-            <h1 className="section-title mt-4 mb-5">
+            <h1 className="section-title mt-4 mb-4 sm:mb-5">
               Precision Cleaning for
               <br />
               <span className="gradient-text">Every Installation</span>
             </h1>
-            <p className="text-base max-w-xl mx-auto leading-relaxed" style={{ color: "var(--text-secondary)" }}>
+            <p className="text-sm sm:text-base max-w-xl mx-auto leading-relaxed" style={{ color: "var(--text-secondary)" }}>
               From single rooftop systems to utility-scale solar farms, we deliver the same standard: certified technicians, measurable results, transparent reporting.
             </p>
           </FadeIn>
@@ -104,85 +101,65 @@ export default function ServicesPage() {
       </section>
 
       {/* ── SERVICE CARDS ── */}
-      <section className="pb-28 lg:pb-36">
-        <div className="max-w-7xl mx-auto px-6 lg:px-10 flex flex-col gap-8">
+      <section className="pb-20 sm:pb-28 lg:pb-36">
+        <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-10 flex flex-col gap-6 sm:gap-8">
           {services.map((svc, i) => {
             const Icon = svc.icon;
             const isEven = i % 2 === 0;
             return (
               <FadeIn key={svc.title} delay={0.05}>
-                <div
-                  className="glass-card overflow-hidden"
-                  style={{ borderColor: "rgba(255,255,255,0.07)" }}
-                >
-                  <div className={`grid lg:grid-cols-2 ${isEven ? "" : "lg:[&>*:first-child]:order-2"}`}>
+                <div className="glass-card overflow-hidden" style={{ borderColor: "rgba(255,255,255,0.07)" }}>
+                  {/* Mobile: always stack image top, content bottom */}
+                  {/* Desktop: alternate left/right */}
+                  <div className={`grid grid-cols-1 lg:grid-cols-2 ${isEven ? "" : "lg:[&>*:first-child]:order-2"}`}>
                     {/* Image */}
-                    <div className="relative h-64 lg:h-auto min-h-[280px]">
+                    <div className="relative h-52 sm:h-64 lg:h-auto lg:min-h-[300px]">
                       <Image
                         src={svc.image}
                         alt={svc.title}
                         fill
                         className="object-cover"
                         quality={88}
+                        sizes="(max-width: 1024px) 100vw, 50vw"
                       />
-                      <div
-                        className={`absolute inset-0 ${
-                          isEven
-                            ? "bg-gradient-to-r from-transparent to-black/60"
-                            : "bg-gradient-to-l from-transparent to-black/60"
-                        }`}
-                      />
+                      <div className={`absolute inset-0 bg-gradient-to-b lg:hidden`}
+                        style={{ background: "linear-gradient(to bottom, transparent 50%, rgba(0,0,0,0.6))" }} />
                     </div>
 
                     {/* Content */}
-                    <div className="p-8 lg:p-12 flex flex-col justify-center">
-                      <div className="flex items-center gap-3 mb-4">
-                        <div
-                          className="w-10 h-10 rounded-xl flex items-center justify-center"
-                          style={{ background: `${svc.accent}18` }}
-                        >
-                          <Icon size={18} style={{ color: svc.accent }} />
+                    <div className="p-6 sm:p-8 lg:p-10 xl:p-12 flex flex-col justify-center">
+                      <div className="flex items-center gap-3 mb-3">
+                        <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl flex items-center justify-center"
+                          style={{ background: `${svc.accent}18` }}>
+                          <Icon size={16} style={{ color: svc.accent }} />
                         </div>
                       </div>
 
-                      <div
-                        className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full mb-4 self-start"
-                        style={{
-                          background: `${svc.accent}15`,
-                          color: svc.accent,
-                        }}
-                      >
+                      <div className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full mb-3 self-start"
+                        style={{ background: `${svc.accent}15`, color: svc.accent }}>
                         ↑ {svc.benefit}
                       </div>
 
-                      <h2 className="text-2xl lg:text-3xl font-bold text-white mb-2 tracking-tight">
-                        {svc.title}
-                      </h2>
-                      <p className="text-sm font-medium mb-4" style={{ color: svc.accent }}>
-                        {svc.tagline}
-                      </p>
-                      <p className="text-sm leading-relaxed mb-7" style={{ color: "var(--text-secondary)" }}>
-                        {svc.description}
-                      </p>
+                      <h2 className="text-xl sm:text-2xl lg:text-3xl font-bold text-white mb-1.5 tracking-tight">{svc.title}</h2>
+                      <p className="text-sm font-medium mb-3 sm:mb-4" style={{ color: svc.accent }}>{svc.tagline}</p>
+                      <p className="text-sm leading-relaxed mb-5 sm:mb-6" style={{ color: "var(--text-secondary)" }}>{svc.description}</p>
 
-                      <div className="flex flex-col gap-2.5 mb-7">
+                      <div className="grid grid-cols-1 xs:grid-cols-2 gap-2 sm:gap-2.5 mb-5 sm:mb-6">
                         {svc.includes.map((item) => (
-                          <div key={item} className="flex items-center gap-3">
-                            <CheckCircle2 size={15} style={{ color: svc.accent, flexShrink: 0 }} />
-                            <span className="text-sm" style={{ color: "rgba(255,255,255,0.75)" }}>
-                              {item}
-                            </span>
+                          <div key={item} className="flex items-center gap-2.5">
+                            <CheckCircle2 size={13} style={{ color: svc.accent, flexShrink: 0 }} />
+                            <span className="text-xs sm:text-sm" style={{ color: "rgba(255,255,255,0.75)" }}>{item}</span>
                           </div>
                         ))}
                       </div>
 
-                      <div className="flex items-center gap-2 mb-7 text-xs" style={{ color: "var(--text-muted)" }}>
-                        <Clock size={13} />
+                      <div className="flex items-center gap-2 mb-5 sm:mb-6 text-xs" style={{ color: "var(--text-muted)" }}>
+                        <Clock size={12} />
                         {svc.frequency}
                       </div>
 
-                      <Link href="/contact" className="btn-primary self-start" style={{ padding: "11px 24px" }}>
-                        Book This Service <ArrowRight size={15} />
+                      <Link href="/contact" className="btn-primary self-start" style={{ padding: "10px 20px", fontSize: "13px" }}>
+                        Book This Service <ArrowRight size={14} />
                       </Link>
                     </div>
                   </div>
@@ -193,25 +170,21 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      {/* ── WHY CHEMICL-FREE ── */}
-      <section
-        className="py-20 lg:py-28 border-t"
-        style={{ borderColor: "rgba(255,255,255,0.06)", background: "var(--surface-1)" }}
-      >
-        <div className="max-w-5xl mx-auto px-6 lg:px-10 text-center">
+      {/* ── CHEMICAL-FREE ── */}
+      <section className="py-16 sm:py-20 lg:py-28 border-t"
+        style={{ borderColor: "rgba(255,255,255,0.06)", background: "var(--surface-1)" }}>
+        <div className="max-w-5xl mx-auto px-5 sm:px-6 lg:px-10 text-center">
           <FadeIn>
-            <div
-              className="w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-6"
-              style={{ background: "rgba(45,212,191,0.1)" }}
-            >
-              <Leaf size={24} style={{ color: "var(--accent)" }} />
+            <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl flex items-center justify-center mx-auto mb-5 sm:mb-6"
+              style={{ background: "rgba(45,212,191,0.1)" }}>
+              <Leaf size={22} style={{ color: "var(--accent)" }} />
             </div>
-            <h2 className="section-title mb-5">
+            <h2 className="section-title mb-4 sm:mb-5">
               100% Chemical-Free
               <br />
               <span className="gradient-text">Every Time</span>
             </h2>
-            <p className="text-base max-w-2xl mx-auto leading-relaxed" style={{ color: "var(--text-secondary)" }}>
+            <p className="text-sm sm:text-base max-w-2xl mx-auto leading-relaxed" style={{ color: "var(--text-secondary)" }}>
               We use only purified deionized water — no soaps, no detergents, no chemicals. This protects your panel coatings, preserves manufacturer warranties, and is safe for runoff into gardens and waterways.
             </p>
           </FadeIn>
@@ -219,15 +192,15 @@ export default function ServicesPage() {
       </section>
 
       {/* ── BOTTOM CTA ── */}
-      <section className="py-24 lg:py-32">
-        <div className="max-w-3xl mx-auto px-6 lg:px-10 text-center">
+      <section className="py-20 sm:py-24 lg:py-32">
+        <div className="max-w-3xl mx-auto px-5 sm:px-6 lg:px-10 text-center">
           <FadeIn>
-            <h2 className="section-title mb-5">
+            <h2 className="section-title mb-4 sm:mb-5">
               Not Sure Which Service
               <br />
               <span className="gradient-text">Is Right for You?</span>
             </h2>
-            <p className="text-base mb-10" style={{ color: "var(--text-secondary)" }}>
+            <p className="text-sm sm:text-base mb-8 sm:mb-10" style={{ color: "var(--text-secondary)" }}>
               Contact us and we'll assess your system and recommend the right plan — free of charge.
             </p>
             <Link href="/contact" className="btn-primary">

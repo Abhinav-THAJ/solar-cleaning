@@ -60,7 +60,7 @@ export default function ContactPage() {
             {/* Contact Info */}
             <div className="lg:col-span-2">
               <FadeIn>
-                <h2 className="text-lg sm:text-xl font-semibold text-white mb-2">Get in Touch</h2>
+                <h2 className="text-lg sm:text-xl font-semibold text-[var(--text-primary)] mb-2">Get in Touch</h2>
                 <p className="text-sm leading-relaxed mb-6 sm:mb-8" style={{ color: "var(--text-secondary)" }}>
                   Our team is standing by. Whether you need a quick quote or want to start a maintenance contract — we'll get back to you fast.
                 </p>
@@ -76,7 +76,7 @@ export default function ContactPage() {
                       </div>
                       <div>
                         <div className="text-xs font-medium mb-0.5" style={{ color: "var(--accent)" }}>{label}</div>
-                        <div className="text-sm font-semibold text-white">{value}</div>
+                        <div className="text-sm font-semibold text-[var(--text-primary)]">{value}</div>
                         <div className="text-xs mt-0.5" style={{ color: "var(--text-muted)" }}>{sub}</div>
                       </div>
                     </div>
@@ -87,7 +87,7 @@ export default function ContactPage() {
               <FadeIn delay={0.3} className="mt-5 sm:mt-6">
                 <div className="rounded-2xl p-4 sm:p-5"
                   style={{ background: "rgba(45,212,191,0.06)", border: "1px solid rgba(45,212,191,0.15)" }}>
-                  <h3 className="text-sm font-semibold text-white mb-1.5">Our Response Guarantee</h3>
+                  <h3 className="text-sm font-semibold text-[var(--text-primary)] mb-1.5">Our Response Guarantee</h3>
                   <p className="text-xs leading-relaxed" style={{ color: "var(--text-secondary)" }}>
                     Every inquiry is answered within 2 hours during business hours. Emergency requests receive a callback within 30 minutes — guaranteed.
                   </p>
@@ -99,7 +99,7 @@ export default function ContactPage() {
             <div className="lg:col-span-3">
               <FadeIn delay={0.1}>
                 <div className="rounded-2xl p-6 sm:p-8 lg:p-10"
-                  style={{ background: "var(--surface-1)", border: "1px solid rgba(255,255,255,0.08)" }}>
+                  style={{ background: "var(--surface-1)", border: "1px solid rgba(15,23,42,0.08)" }}>
                   {submitted ? (
                     <motion.div
                       initial={{ opacity: 0, scale: 0.95 }}
@@ -111,7 +111,7 @@ export default function ContactPage() {
                         style={{ background: "rgba(45,212,191,0.12)" }}>
                         <CheckCircle size={28} style={{ color: "var(--accent)" }} />
                       </div>
-                      <h3 className="text-xl sm:text-2xl font-bold text-white mb-3">Request Received!</h3>
+                      <h3 className="text-xl sm:text-2xl font-bold text-[var(--text-primary)] mb-3">Request Received!</h3>
                       <p className="text-sm max-w-sm leading-relaxed" style={{ color: "var(--text-secondary)" }}>
                         We'll review your request and get back to you within 2 hours. Thank you for choosing SolarClean Pro.
                       </p>
@@ -119,7 +119,7 @@ export default function ContactPage() {
                   ) : (
                     <form onSubmit={handleSubmit} className="flex flex-col gap-4 sm:gap-5">
                       <div>
-                        <h2 className="text-lg sm:text-xl font-semibold text-white mb-1">Request a Cleaning Service</h2>
+                        <h2 className="text-lg sm:text-xl font-semibold text-[var(--text-primary)] mb-1">Request a Cleaning Service</h2>
                         <p className="text-sm" style={{ color: "var(--text-secondary)" }}>
                           Fill in your details and we'll reach out to schedule.
                         </p>
@@ -192,3 +192,5 @@ export default function ContactPage() {
     </>
   );
 }
+
+

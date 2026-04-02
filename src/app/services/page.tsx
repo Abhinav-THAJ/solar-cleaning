@@ -108,7 +108,7 @@ export default function ServicesPage() {
             const isEven = i % 2 === 0;
             return (
               <FadeIn key={svc.title} delay={0.05}>
-                <div className="glass-card overflow-hidden" style={{ borderColor: "rgba(255,255,255,0.07)" }}>
+                <div className="glass-card overflow-hidden" style={{ borderColor: "rgba(15,23,42,0.07)" }}>
                   {/* Mobile: always stack image top, content bottom */}
                   {/* Desktop: alternate left/right */}
                   <div className={`grid grid-cols-1 lg:grid-cols-2 ${isEven ? "" : "lg:[&>*:first-child]:order-2"}`}>
@@ -140,7 +140,7 @@ export default function ServicesPage() {
                         ↑ {svc.benefit}
                       </div>
 
-                      <h2 className="text-xl sm:text-2xl lg:text-3xl font-bold text-white mb-1.5 tracking-tight">{svc.title}</h2>
+                      <h2 className="text-xl sm:text-2xl lg:text-3xl font-bold text-[var(--text-primary)] mb-1.5 tracking-tight">{svc.title}</h2>
                       <p className="text-sm font-medium mb-3 sm:mb-4" style={{ color: svc.accent }}>{svc.tagline}</p>
                       <p className="text-sm leading-relaxed mb-5 sm:mb-6" style={{ color: "var(--text-secondary)" }}>{svc.description}</p>
 
@@ -148,7 +148,7 @@ export default function ServicesPage() {
                         {svc.includes.map((item) => (
                           <div key={item} className="flex items-center gap-2.5">
                             <CheckCircle2 size={13} style={{ color: svc.accent, flexShrink: 0 }} />
-                            <span className="text-xs sm:text-sm" style={{ color: "rgba(255,255,255,0.75)" }}>{item}</span>
+                            <span className="text-xs sm:text-sm" style={{ color: "rgba(15,23,42,0.75)" }}>{item}</span>
                           </div>
                         ))}
                       </div>
@@ -172,7 +172,7 @@ export default function ServicesPage() {
 
       {/* ── CHEMICAL-FREE ── */}
       <section className="py-16 sm:py-20 lg:py-28 border-t"
-        style={{ borderColor: "rgba(255,255,255,0.06)", background: "var(--surface-1)" }}>
+        style={{ borderColor: "rgba(15,23,42,0.06)", background: "var(--surface-1)" }}>
         <div className="max-w-5xl mx-auto px-5 sm:px-6 lg:px-10 text-center">
           <FadeIn>
             <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl flex items-center justify-center mx-auto mb-5 sm:mb-6"
@@ -212,3 +212,5 @@ export default function ServicesPage() {
     </>
   );
 }
+
+

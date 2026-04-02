@@ -22,11 +22,11 @@ export default function Footer() {
   return (
     <footer
       className="relative pt-20 pb-8 border-t"
-      style={{ borderColor: "rgba(255,255,255,0.06)", background: "var(--surface-1)" }}
+      style={{ borderColor: "rgba(15,23,42,0.06)", background: "var(--surface-1)" }}
     >
       <div className="max-w-7xl mx-auto px-6 lg:px-10">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 pb-14 border-b"
-          style={{ borderColor: "rgba(255,255,255,0.06)" }}
+          style={{ borderColor: "rgba(15,23,42,0.06)" }}
         >
           {/* Brand */}
           <div className="lg:col-span-1">
@@ -34,7 +34,7 @@ export default function Footer() {
               <div className="w-8 h-8 rounded-lg flex items-center justify-center" style={{ background: "var(--accent)" }}>
                 <Zap size={16} color="#000" strokeWidth={2.5} />
               </div>
-              <span className="text-white font-bold text-lg tracking-tight">
+              <span className="text-[var(--text-primary)] font-bold text-lg tracking-tight">
                 Solar<span style={{ color: "var(--accent)" }}>Clean</span>
               </span>
             </Link>
@@ -48,9 +48,9 @@ export default function Footer() {
                   href="#"
                   className="w-9 h-9 rounded-lg flex items-center justify-center transition-all duration-200 hover:scale-110"
                   style={{
-                    background: "rgba(255,255,255,0.06)",
-                    border: "1px solid rgba(255,255,255,0.08)",
-                    color: "rgba(255,255,255,0.5)",
+                    background: "rgba(15,23,42,0.06)",
+                    border: "1px solid rgba(15,23,42,0.08)",
+                    color: "rgba(15,23,42,0.5)",
                   }}
                 >
                   <Icon size={15} />
@@ -62,13 +62,13 @@ export default function Footer() {
           {/* Links */}
           {Object.entries(footerLinks).map(([category, links]) => (
             <div key={category}>
-              <h4 className="text-sm font-semibold text-white mb-5 tracking-wide">{category}</h4>
+              <h4 className="text-sm font-semibold text-[var(--text-primary)] mb-5 tracking-wide">{category}</h4>
               <ul className="flex flex-col gap-3">
                 {links.map((link) => (
                   <li key={link.label}>
                     <Link
                       href={link.href}
-                      className="text-sm transition-colors duration-200 hover:text-white"
+                      className="text-sm transition-colors duration-200 hover:text-[var(--text-primary)]"
                       style={{ color: "var(--text-secondary)" }}
                     >
                       {link.label}
@@ -81,7 +81,7 @@ export default function Footer() {
 
           {/* Contact */}
           <div>
-            <h4 className="text-sm font-semibold text-white mb-5 tracking-wide">Contact</h4>
+            <h4 className="text-sm font-semibold text-[var(--text-primary)] mb-5 tracking-wide">Contact</h4>
             <ul className="flex flex-col gap-4">
               {[
                 { Icon: Phone, text: "+1 (800) 765-4321" },
@@ -109,7 +109,7 @@ export default function Footer() {
           </p>
           <div className="flex gap-6">
             {["Privacy Policy", "Terms of Service"].map((t) => (
-              <a key={t} href="#" className="text-xs transition-colors hover:text-white"
+              <a key={t} href="#" className="text-xs transition-colors hover:text-[var(--text-primary)]"
                 style={{ color: "var(--text-muted)" }}>
                 {t}
               </a>
@@ -120,3 +120,5 @@ export default function Footer() {
     </footer>
   );
 }
+
+

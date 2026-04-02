@@ -6,6 +6,7 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 import { ArrowRight, CheckCircle2, ChevronDown, Star, Zap, Shield, TrendingUp } from "lucide-react";
 import { FadeIn, StaggerContainer, StaggerChild, ScaleIn } from "@/components/AnimationPrimitives";
+import { WordReveal, GlitchText, MagneticButton, CountUp, ClipReveal, Marquee, ParticleField, TextScramble, CyberBorder, LineDraw } from "@/components/AdvancedAnimations";
 
 const services = [
   {
@@ -89,8 +90,8 @@ export default function HomePage() {
             quality={95}
             sizes="100vw"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/30 to-black/90" />
-          <div className="absolute inset-0 bg-gradient-to-r from-black/50 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/30 to-[var(--surface-0)]" />
+          <div className="absolute inset-0 bg-gradient-to-r from-black/40 to-transparent" />
         </motion.div>
 
         <motion.div
@@ -101,36 +102,33 @@ export default function HomePage() {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.3, duration: 0.6 }}
-            className="inline-flex items-center gap-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full mb-6 sm:mb-8"
+            className="inline-flex items-center gap-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full mb-6 sm:mb-8 blend-mode-screen"
             style={{
-              background: "rgba(45,212,191,0.12)",
-              border: "1px solid rgba(45,212,191,0.25)",
+              background: "rgba(255,255,255,0.1)",
+              border: "1px solid rgba(255,255,255,0.2)",
             }}
           >
-            <Zap size={11} style={{ color: "var(--accent)" }} />
-            <span className="text-xs font-medium tracking-widest uppercase" style={{ color: "var(--accent)" }}>
+            <Zap size={11} style={{ color: "#fff" }} />
+            <span className="text-xs font-medium tracking-widest uppercase text-white">
               Certified Solar Maintenance
             </span>
           </motion.div>
 
-          <motion.h1
-            initial={{ opacity: 0, y: 40 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.45, duration: 0.9, ease: [0.25, 0.46, 0.45, 0.94] }}
+          <h1
             className="text-white font-bold tracking-tight leading-[1.05] mb-5 sm:mb-6"
             style={{ fontSize: "clamp(2.4rem, 7vw, 6rem)" }}
           >
-            Maximize Solar
+            <WordReveal text="Maximize Solar" delay={0.4} />
             <br />
-            <span className="gradient-text">Efficiency.</span>
-          </motion.h1>
+            <WordReveal text="Efficiency." delay={0.6} className="text-white drop-shadow-lg" />
+          </h1>
 
           <motion.p
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.6, duration: 0.8 }}
-            className="text-base sm:text-lg lg:text-xl max-w-xl mb-8 sm:mb-10 leading-relaxed"
-            style={{ color: "rgba(255,255,255,0.7)" }}
+            className="text-base sm:text-lg lg:text-xl max-w-xl mb-8 sm:mb-10 leading-relaxed text-white drop-shadow-md"
+            style={{ color: "rgba(255,255,255,0.85)" }}
           >
             Professional solar panel cleaning that restores peak output, protects your investment, and pays for itself in recovered energy.
           </motion.p>
@@ -141,9 +139,11 @@ export default function HomePage() {
             transition={{ delay: 0.75, duration: 0.7 }}
             className="flex flex-col xs:flex-row gap-3 sm:gap-4 items-start xs:items-center"
           >
-            <Link href="/contact" className="btn-primary">
-              Book Service <ArrowRight size={16} />
-            </Link>
+            <MagneticButton>
+              <Link href="/contact" className="btn-primary" data-magnetic>
+                Book Service <ArrowRight size={16} />
+              </Link>
+            </MagneticButton>
             <Link href="/services" className="btn-secondary">
               View Services
             </Link>
@@ -156,21 +156,23 @@ export default function HomePage() {
           transition={{ delay: 1.4 }}
           className="absolute bottom-6 sm:bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2"
         >
-          <span className="text-xs tracking-widest uppercase" style={{ color: "rgba(255,255,255,0.35)" }}>Scroll</span>
+          <span className="text-xs tracking-widest uppercase" style={{ color: "rgba(15,23,42,0.35)" }}>Scroll</span>
           <motion.div animate={{ y: [0, 6, 0] }} transition={{ repeat: Infinity, duration: 1.8, ease: "easeInOut" }}>
-            <ChevronDown size={18} style={{ color: "rgba(255,255,255,0.35)" }} />
+            <ChevronDown size={18} style={{ color: "rgba(15,23,42,0.35)" }} />
           </motion.div>
         </motion.div>
       </section>
 
       {/* ── STATS STRIP ── */}
-      <section className="py-10 sm:py-14 border-y" style={{ borderColor: "rgba(255,255,255,0.06)", background: "var(--surface-1)" }}>
+      <section className="py-10 sm:py-14 border-y" style={{ borderColor: "rgba(15,23,42,0.06)", background: "var(--surface-1)" }}>
         <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-10">
           <StaggerContainer className="grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
             {stats.map((s) => (
               <StaggerChild key={s.label}>
                 <div className="text-center">
-                  <div className="stat-number gradient-text mb-1">{s.value}</div>
+                  <div className="stat-number gradient-text mb-1 flex justify-center">
+                    <CountUp end={parseInt(s.value.replace(/\D/g, ''))} duration={2.5} suffix={s.value.replace(/[0-9]/g, '')} />
+                  </div>
                   <div className="text-xs sm:text-sm" style={{ color: "var(--text-secondary)" }}>{s.label}</div>
                 </div>
               </StaggerChild>
@@ -185,10 +187,13 @@ export default function HomePage() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-24 items-center">
             <div>
               <FadeIn>
+                <div className="mb-4">
+                  <LineDraw />
+                </div>
                 <span className="section-label">Why It Matters</span>
                 <h2 className="section-title mt-3 sm:mt-4 mb-5 sm:mb-6">
                   Dirty Panels Cost You<br />
-                  <span className="gradient-text">Real Money</span>
+                  <TextScramble text="Real Money" delay={0.3} className="gradient-text font-bold" />
                 </h2>
                 <p className="text-sm sm:text-base leading-relaxed mb-8 sm:mb-10" style={{ color: "var(--text-secondary)" }}>
                   Solar panels are precision instruments degraded by dust, pollen, bird droppings, and pollution. Even a thin layer of grime creates measurable efficiency loss — and it compounds every week left untreated.
@@ -225,7 +230,7 @@ export default function HomePage() {
               <div className="absolute -bottom-4 sm:-bottom-5 -left-2 sm:-left-5 glass-card px-4 sm:px-5 py-3 sm:py-4 flex items-center gap-3">
                 <TrendingUp size={18} style={{ color: "var(--accent)" }} />
                 <div>
-                  <div className="text-sm font-bold text-white">Up to 30%</div>
+                  <div className="text-sm font-bold text-[var(--text-primary)]">Up to 30%</div>
                   <div className="text-xs" style={{ color: "var(--text-secondary)" }}>Efficiency restored</div>
                 </div>
               </div>
@@ -248,21 +253,23 @@ export default function HomePage() {
           <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
             {services.map((svc) => (
               <StaggerChild key={svc.title}>
-                <div className="glass-card p-6 sm:p-7 flex flex-col gap-3 sm:gap-4 h-full transition-all duration-300 hover:-translate-y-1 hover:border-teal-500/30">
-                  {svc.tag && (
-                    <span className="text-xs font-semibold px-3 py-1 rounded-full self-start"
-                      style={{ background: "rgba(45,212,191,0.12)", color: "var(--accent)" }}>
-                      {svc.tag}
-                    </span>
-                  )}
-                  <span className="text-2xl sm:text-3xl">{svc.icon}</span>
-                  <h3 className="text-base sm:text-lg font-semibold text-white">{svc.title}</h3>
-                  <p className="text-sm leading-relaxed flex-1" style={{ color: "var(--text-secondary)" }}>{svc.desc}</p>
-                  <Link href="/services" className="text-sm font-medium flex items-center gap-1 group" style={{ color: "var(--accent)" }}>
-                    Learn more
-                    <ArrowRight size={13} className="group-hover:translate-x-1 transition-transform" />
-                  </Link>
-                </div>
+                <CyberBorder className="h-full">
+                  <div className="glass-card p-6 sm:p-7 flex flex-col gap-3 sm:gap-4 h-full transition-transform duration-300 hover:-translate-y-1 relative z-10 w-full bg-[var(--surface-1)]">
+                    {svc.tag && (
+                      <span className="text-xs font-semibold px-3 py-1 rounded-full self-start"
+                        style={{ background: "rgba(45,212,191,0.12)", color: "var(--accent)" }}>
+                        {svc.tag}
+                      </span>
+                    )}
+                    <span className="text-2xl sm:text-3xl">{svc.icon}</span>
+                    <h3 className="text-base sm:text-lg font-semibold text-[var(--text-primary)]">{svc.title}</h3>
+                    <p className="text-sm leading-relaxed flex-1" style={{ color: "var(--text-secondary)" }}>{svc.desc}</p>
+                    <Link href="/services" className="text-sm font-medium flex items-center gap-1 group" style={{ color: "var(--accent)" }}>
+                      Learn more
+                      <ArrowRight size={13} className="group-hover:translate-x-1 transition-transform" />
+                    </Link>
+                  </div>
+                </CyberBorder>
               </StaggerChild>
             ))}
           </StaggerContainer>
@@ -291,7 +298,7 @@ export default function HomePage() {
                   >
                     <span className="text-2xl sm:text-3xl font-black" style={{ color: "var(--accent)" }}>{step.num}</span>
                   </div>
-                  <h3 className="text-lg sm:text-xl font-semibold text-white mb-2 sm:mb-3">{step.title}</h3>
+                  <h3 className="text-lg sm:text-xl font-semibold text-[var(--text-primary)] mb-2 sm:mb-3">{step.title}</h3>
                   <p className="text-sm leading-relaxed" style={{ color: "var(--text-secondary)" }}>{step.desc}</p>
                 </div>
               </FadeIn>
@@ -301,18 +308,18 @@ export default function HomePage() {
       </section>
 
       {/* ── SOLAR FARM FULL-WIDTH ── */}
-      <section className="relative h-[40vh] sm:h-[50vh] lg:h-[65vh] overflow-hidden">
+      <section className="relative h-[40vh] sm:h-[50vh] lg:h-[65vh] overflow-hidden mt-12 mb-12">
         <Image src="/solar-farm.png" alt="Large solar farm under sunlight" fill className="object-cover" quality={90} sizes="100vw" />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/60 to-black/80" />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/30 to-black/60" />
         <div className="absolute inset-0 flex items-center justify-center px-5">
           <FadeIn direction="none" className="text-center max-w-2xl">
-            <p className="text-lg sm:text-xl lg:text-3xl font-light text-white leading-relaxed">
+            <p className="text-lg sm:text-xl lg:text-3xl font-light text-white leading-relaxed drop-shadow-md">
               "Every megawatt-hour your dirty panels aren't producing is money left on the table — permanently."
             </p>
             <div className="mt-5 sm:mt-6 flex items-center justify-center gap-3">
-              <div className="w-6 sm:w-8 h-px" style={{ background: "var(--accent)" }} />
-              <span className="text-xs sm:text-sm font-medium" style={{ color: "var(--accent)" }}>SolarClean Engineering Team</span>
-              <div className="w-6 sm:w-8 h-px" style={{ background: "var(--accent)" }} />
+              <div className="w-6 sm:w-8 h-px" style={{ background: "rgba(255,255,255,0.4)" }} />
+              <span className="text-xs sm:text-sm font-medium text-white tracking-widest uppercase">SolarClean Engineering</span>
+              <div className="w-6 sm:w-8 h-px" style={{ background: "rgba(255,255,255,0.4)" }} />
             </div>
           </FadeIn>
         </div>
@@ -327,7 +334,7 @@ export default function HomePage() {
                 <Star key={i} size={16} fill="var(--accent)" style={{ color: "var(--accent)" }} />
               ))}
             </div>
-            <blockquote className="text-xl sm:text-2xl lg:text-3xl font-light leading-relaxed text-white mb-7 sm:mb-8">
+            <blockquote className="text-xl sm:text-2xl lg:text-3xl font-light leading-relaxed text-[var(--text-primary)] mb-7 sm:mb-8">
               "After SolarClean's first visit, our system output jumped 24%. Three visits in, we're producing more than we did the week our panels were installed."
             </blockquote>
             <div className="flex items-center justify-center gap-3 sm:gap-4">
@@ -336,7 +343,7 @@ export default function HomePage() {
                 MR
               </div>
               <div className="text-left">
-                <div className="text-sm font-semibold text-white">Marcus Reyes</div>
+                <div className="text-sm font-semibold text-[var(--text-primary)]">Marcus Reyes</div>
                 <div className="text-xs" style={{ color: "var(--text-secondary)" }}>Commercial Property Manager, Phoenix AZ</div>
               </div>
             </div>
@@ -370,6 +377,10 @@ export default function HomePage() {
           </FadeIn>
         </div>
       </section>
+
+      <Marquee items={["PRECISION CLEANING", "MAXIMUM YIELD", "GUARANTEED ROI", "CERTIFIED TECHNICIANS", "NO HARSH CHEMICALS"]} />
     </>
   );
 }
+
+

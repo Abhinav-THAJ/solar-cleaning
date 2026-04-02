@@ -94,7 +94,7 @@ export default function AboutPage() {
       {/* ── MISSION ── */}
       <section
         className="py-20 lg:py-28 border-y"
-        style={{ borderColor: "rgba(255,255,255,0.06)", background: "var(--surface-1)" }}
+        style={{ borderColor: "rgba(15,23,42,0.06)", background: "var(--surface-1)" }}
       >
         <div className="max-w-5xl mx-auto px-5 sm:px-6 lg:px-10 text-center">
           <FadeIn>
@@ -133,7 +133,7 @@ export default function AboutPage() {
                   >
                     <Icon size={18} style={{ color: "var(--accent)" }} />
                   </div>
-                  <h3 className="text-base font-semibold text-white mb-2">{title}</h3>
+                  <h3 className="text-base font-semibold text-[var(--text-primary)] mb-2">{title}</h3>
                   <p className="text-sm leading-relaxed" style={{ color: "var(--text-secondary)" }}>
                     {desc}
                   </p>
@@ -147,7 +147,7 @@ export default function AboutPage() {
       {/* ── TIMELINE — redesigned alternating layout ── */}
       <section
         className="py-20 lg:py-28 border-t"
-        style={{ borderColor: "rgba(255,255,255,0.06)", background: "var(--surface-1)" }}
+        style={{ borderColor: "rgba(15,23,42,0.06)", background: "var(--surface-1)" }}
       >
         <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-10">
           <FadeIn className="text-center mb-14 lg:mb-20">
@@ -272,10 +272,10 @@ export default function AboutPage() {
           quality={90}
           sizes="100vw"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-white via-white/50 to-transparent" />
         <div className="absolute bottom-0 left-0 right-0 pb-8 sm:pb-12 text-center px-5">
           <FadeIn direction="none">
-            <p className="text-white font-medium text-base sm:text-lg">Certified. Insured. On-site within 48 hours.</p>
+            <p className="text-[var(--text-primary)] font-medium text-base sm:text-lg">Certified. Insured. On-site within 48 hours.</p>
           </FadeIn>
         </div>
       </section>
@@ -301,3 +301,5 @@ export default function AboutPage() {
     </>
   );
 }
+
+
